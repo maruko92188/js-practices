@@ -1,24 +1,24 @@
 #!/usr/bin/env node
 
 function fizzbuzz() {
-  const outputStrings = [];
+  const outputs = [];
 
-  for (let naturalNumber = 1; naturalNumber <= 20; naturalNumber++) {
-    let outputString;
+  for (let num = 1; num <= 20; num++) {
+    let output;
 
-    if (naturalNumber % 3 === 0 && naturalNumber % 5 === 0) {
-      outputString = "FizzBuzz";
-    } else if (naturalNumber % 3 === 0) {
-      outputString = "Fizz";
-    } else if (naturalNumber % 5 === 0) {
-      outputString = "Buzz";
+    if (num % 3 === 0 && num % 5 === 0) {
+      output = "FizzBuzz";
+    } else if (num % 3 === 0) {
+      output = "Fizz";
+    } else if (num % 5 === 0) {
+      output = "Buzz";
     } else {
-      outputString = naturalNumber.toString();
+      output = num.toString();
     }
 
-    outputStrings.push(outputString);
+    outputs.push(output);
   }
-  console.log(outputStrings.join("\n"));
+  console.log(outputs.join("\n"));
 }
 
 fizzbuzz();
