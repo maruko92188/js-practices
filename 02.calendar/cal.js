@@ -45,8 +45,9 @@ function displayDays(startDate) {
     process.stdout.write(displayDay);
   }
   if (startDate.endOf("month").weekday !== 6) {
-    process.stdout.write("\n\n");
+    process.stdout.write("\n");
   }
+  process.stdout.write("\n");
 }
 
 main();
