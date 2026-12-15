@@ -41,8 +41,7 @@ function displayDays(startDate) {
   for (let i = 0; i < startDate.daysInMonth; i++) {
     const date = startDate.plus({ days: i });
     const day = String(date.day).padStart(2);
-    const displayDay = date.weekday === 6 ? `${day}\n` : `${day} `;
-    process.stdout.write(displayDay);
+    process.stdout.write(`${day}${date.weekday === 6 ? "\n" : " "}`);
   }
   if (startDate.endOf("month").weekday !== 6) {
     process.stdout.write("\n");
