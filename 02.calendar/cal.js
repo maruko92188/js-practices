@@ -30,14 +30,13 @@ function parseArgv() {
 }
 
 function displayHeader(startDate) {
-  const oneWeekDays = ["日", "月", "火", "水", "木", "金", "土"];
-  const firstPad = "   ".repeat(startDate.weekday % oneWeekDays.length);
   console.log(`      ${startDate.month}月 ${startDate.year}`);
-  console.log(oneWeekDays.join(" "));
-  process.stdout.write(firstPad);
+  console.log("日 月 火 水 木 金 土");
 }
 
 function displayDays(startDate) {
+  const firstPad = "   ".repeat(startDate.weekday % 7);
+  process.stdout.write(firstPad);
   for (let i = 0; i < startDate.daysInMonth; i++) {
     const date = startDate.plus({ days: i });
     const day = String(date.day).padStart(2);
