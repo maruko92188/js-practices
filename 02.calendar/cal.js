@@ -3,6 +3,9 @@
 import minimist from "minimist";
 import { DateTime } from "luxon";
 
+const DAYS_IN_WEEK = 7;
+const SATURDAY = 6;
+
 function main() {
   const argv = parseArgv();
   const today = DateTime.now();
@@ -35,14 +38,14 @@ function displayHeader(startDate) {
 }
 
 function displayDays(startDate) {
-  const firstPad = "   ".repeat(startDate.weekday % 7);
+  const firstPad = "   ".repeat(startDate.weekday % DAYS_IN_WEEK);
   process.stdout.write(firstPad);
   for (let i = 0; i < startDate.daysInMonth; i++) {
     const date = startDate.plus({ days: i });
     const day = String(date.day).padStart(2);
-    process.stdout.write(`${day}${date.weekday === 6 ? "\n" : " "}`);
+    process.stdout.write(`${day}${date.weekday === SATURDAY ? "\n" : " "}`);
   }
-  if (startDate.endOf("month").weekday !== 6) {
+  if (startDate.endOf("month").weekday !== SATURDAY) {
     process.stdout.write("\n");
   }
 }
