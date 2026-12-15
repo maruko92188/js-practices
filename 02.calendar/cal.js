@@ -14,7 +14,9 @@ function main() {
     return;
   }
 
-  display(startDate);
+  displayHeader(startDate);
+  displayDays(startDate);
+  process.stdout.write("\n");
 }
 
 function parseArgv() {
@@ -27,14 +29,12 @@ function parseArgv() {
   return argv;
 }
 
-function display(startDate) {
+function displayHeader(startDate) {
   const oneWeekDays = ["日", "月", "火", "水", "木", "金", "土"];
   const firstPad = "   ".repeat(startDate.weekday % oneWeekDays.length);
   console.log(`      ${startDate.month}月 ${startDate.year}`);
   console.log(oneWeekDays.join(" "));
   process.stdout.write(firstPad);
-
-  displayDays(startDate);
 }
 
 function displayDays(startDate) {
@@ -46,7 +46,6 @@ function displayDays(startDate) {
   if (startDate.endOf("month").weekday !== 6) {
     process.stdout.write("\n");
   }
-  process.stdout.write("\n");
 }
 
 main();
